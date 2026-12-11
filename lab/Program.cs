@@ -78,47 +78,109 @@
 
 
 
-// Задание 5
-int[] nums = new int[5];
-int evenCount = 0;
+// // Задание 5
+// int[] nums = new int[5];
+// int evenCount = 0;
 
-for (int i = 0; i < nums.Length; i++)
+// for (int i = 0; i < nums.Length; i++)
+// {
+//     Console.Write($"Введите число {i + 1}: ");
+//     nums[i] = int.Parse(Console.ReadLine()!);
+//     if (nums[i] % 2 == 0)
+//     {
+//         evenCount++;
+//     }
+// }
+
+// Console.Write("В обратном порядке: ");
+// for (int i = nums.Length - 1; i >= 0; i--)
+// {
+//     Console.Write(nums[i] + " ");
+// }
+// Console.WriteLine($"\nЧётных чисел: {evenCount}");
+
+// // Задание 6
+// string[] names = { "Анна", "Игорь", "Мария", "Олег", "Ольга" };
+// Console.Write("Введите имя для поиска: ");
+// string searchName = Console.ReadLine()!;
+// int foundIndex = -1;
+
+// for (int i = 0; i < names.Length; i++)
+// {
+//     if (names[i] == searchName)
+//     {
+//         foundIndex = i;
+//         break;
+//     }
+// }
+
+// if (foundIndex != -1)
+// {
+//     Console.WriteLine($"Позиция в массиве: {foundIndex}");
+// }
+// else
+// {
+//     Console.WriteLine("Не найдено");
+// }
+
+
+
+
+// Итоговая задача. «Журнал оценок»
+int[] grades = { 5, 4, 5, 3, 5, 4, 2, 5 };
+
+Console.Write("Все оценки: ");
+foreach (int g in grades)
 {
-    Console.Write($"Введите число {i + 1}: ");
-    nums[i] = int.Parse(Console.ReadLine()!);
-    if (nums[i] % 2 == 0)
-    {
-        evenCount++;
-    }
+    Console.Write(g + " ");
+}
+Console.WriteLine();
+
+int gradesSum = 0;
+int maxGrade = grades[0];
+int minGrade = grades[0];
+int twos = 0;
+int fives = 0;
+
+foreach (int g in grades)
+{
+    gradesSum += g;
+    if (g > maxGrade) maxGrade = g;
+    if (g < minGrade) minGrade = g;
+    if (g == 2) twos++;
+    if (g == 5) fives++;
 }
 
-Console.Write("В обратном порядке: ");
-for (int i = nums.Length - 1; i >= 0; i--)
+double avgGrade = (double)gradesSum / grades.Length;
+Console.WriteLine($"Средняя оценка: {avgGrade:F2}");
+Console.WriteLine($"Наибольшая: {maxGrade}, наименьшая: {minGrade}");
+Console.WriteLine($"Двоек: {twos}, пятёрок: {fives}");
+
+if (avgGrade >= 4.5)
 {
-    Console.Write(nums[i] + " ");
+    Console.WriteLine("Отличник");
 }
-Console.WriteLine($"\nЧётных чисел: {evenCount}");
-
-// Задание 6
-string[] names = { "Анна", "Игорь", "Мария", "Олег", "Ольга" };
-Console.Write("Введите имя для поиска: ");
-string searchName = Console.ReadLine()!;
-int foundIndex = -1;
-
-for (int i = 0; i < names.Length; i++)
+else if (avgGrade >= 3.5)
 {
-    if (names[i] == searchName)
-    {
-        foundIndex = i;
-        break;
-    }
-}
-
-if (foundIndex != -1)
-{
-    Console.WriteLine($"Позиция в массиве: {foundIndex}");
+    Console.WriteLine("Хорошист");
 }
 else
 {
-    Console.WriteLine("Не найдено");
+    Console.WriteLine("Есть над чем поработать");
 }
+
+// Дополнительное задание
+int[] arr = { 1, 2, 3, 4, 5, 6 };
+
+for (int i = 0; i < arr.Length / 2; i++)
+{
+    int temp = arr[i];
+    arr[i] = arr[arr.Length - 1 - i];
+    arr[arr.Length - 1 - i] = temp;
+}
+
+foreach (int x in arr)
+{
+    Console.Write(x + " ");
+}
+Console.WriteLine();
