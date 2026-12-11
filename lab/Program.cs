@@ -58,19 +58,67 @@
 
 
 
-// Задание 4
-int[] balance = { 100, -50, 20, -5, 0, 75 };
+// // Задание 4
+// int[] balance = { 100, -50, 20, -5, 0, 75 };
 
-for (int i = 0; i < balance.Length; i++)
+// for (int i = 0; i < balance.Length; i++)
+// {
+//     if (balance[i] < 0)
+//     {
+//         balance[i] = 0;
+//     }
+// }
+
+// foreach (int b in balance)
+// {
+//     Console.Write(b + " ");
+// }
+// Console.WriteLine();
+
+
+
+
+// Задание 5
+int[] nums = new int[5];
+int evenCount = 0;
+
+for (int i = 0; i < nums.Length; i++)
 {
-    if (balance[i] < 0)
+    Console.Write($"Введите число {i + 1}: ");
+    nums[i] = int.Parse(Console.ReadLine()!);
+    if (nums[i] % 2 == 0)
     {
-        balance[i] = 0;
+        evenCount++;
     }
 }
 
-foreach (int b in balance)
+Console.Write("В обратном порядке: ");
+for (int i = nums.Length - 1; i >= 0; i--)
 {
-    Console.Write(b + " ");
+    Console.Write(nums[i] + " ");
 }
-Console.WriteLine();
+Console.WriteLine($"\nЧётных чисел: {evenCount}");
+
+// Задание 6
+string[] names = { "Анна", "Игорь", "Мария", "Олег", "Ольга" };
+Console.Write("Введите имя для поиска: ");
+string searchName = Console.ReadLine()!;
+int foundIndex = -1;
+
+for (int i = 0; i < names.Length; i++)
+{
+    if (names[i] == searchName)
+    {
+        foundIndex = i;
+        break;
+    }
+}
+
+if (foundIndex != -1)
+{
+    Console.WriteLine($"Позиция в массиве: {foundIndex}");
+}
+else
+{
+    Console.WriteLine("Не найдено");
+}
