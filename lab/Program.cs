@@ -17,19 +17,44 @@
 
 
 
-// Задание 2
-int[] prices = { 120, 45, 300, 80, 15, 210 };
-int sum = 0;
-int expensiveCount = 0;
+// // Задание 2
+// int[] prices = { 120, 45, 300, 80, 15, 210 };
+// int sum = 0;
+// int expensiveCount = 0;
 
-foreach (int price in prices)
+// foreach (int price in prices)
+// {
+//     sum += price;
+//     if (price > 100)
+//     {
+//         expensiveCount++;
+//     }
+// }
+
+// double average = (double)sum / prices.Length;
+// Console.WriteLine($"Сумма: {sum}, средняя цена: {average}, дороже 100: {expensiveCount}");
+
+
+
+
+// Задание 3
+int[] prices = { 120, 45, 300, 80, 15, 210 };
+int min = prices[0];
+int maxIndex = 0;
+
+for (int i = 1; i < prices.Length; i++)
 {
-    sum += price;
-    if (price > 100)
+    if (prices[i] < min)
     {
-        expensiveCount++;
+        min = prices[i];
+    }
+    if (prices[i] > prices[maxIndex])
+    {
+        maxIndex = i;
     }
 }
 
-double average = (double)sum / prices.Length;
-Console.WriteLine($"Сумма: {sum}, средняя цена: {average}, дороже 100: {expensiveCount}");
+Console.WriteLine($"Минимум: {min}, индекс самого дорогого: {maxIndex}");
+
+
+
