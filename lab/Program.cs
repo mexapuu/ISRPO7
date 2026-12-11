@@ -37,24 +37,40 @@
 
 
 
-// Задание 3
-int[] prices = { 120, 45, 300, 80, 15, 210 };
-int min = prices[0];
-int maxIndex = 0;
+// // Задание 3
+// int[] prices = { 120, 45, 300, 80, 15, 210 };
+// int min = prices[0];
+// int maxIndex = 0;
 
-for (int i = 1; i < prices.Length; i++)
+// for (int i = 1; i < prices.Length; i++)
+// {
+//     if (prices[i] < min)
+//     {
+//         min = prices[i];
+//     }
+//     if (prices[i] > prices[maxIndex])
+//     {
+//         maxIndex = i;
+//     }
+// }
+
+// Console.WriteLine($"Минимум: {min}, индекс самого дорогого: {maxIndex}");
+
+
+
+// Задание 4
+int[] balance = { 100, -50, 20, -5, 0, 75 };
+
+for (int i = 0; i < balance.Length; i++)
 {
-    if (prices[i] < min)
+    if (balance[i] < 0)
     {
-        min = prices[i];
-    }
-    if (prices[i] > prices[maxIndex])
-    {
-        maxIndex = i;
+        balance[i] = 0;
     }
 }
 
-Console.WriteLine($"Минимум: {min}, индекс самого дорогого: {maxIndex}");
-
-
-
+foreach (int b in balance)
+{
+    Console.Write(b + " ");
+}
+Console.WriteLine();
